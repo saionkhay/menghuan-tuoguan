@@ -150,6 +150,7 @@
     </div>
 
     <a class="alt" data-dl href="#">直连下载地址</a>
+    <a class="alt" id="r2dl" href="https://pub-d99b8f91f7944537bb783c75243d4f42.r2.dev/menghuan-tuoguan/menghuan-tuoguan.exe">R2 桶直连下载（备用）</a>
   </div>
 
   <footer>
@@ -169,6 +170,7 @@
        https://pub-xxxxxxxxxxxxxxxxxxxx.r2.dev/menghuan-tuoguan.exe
    ============================================================================ */
 const DOWNLOAD_URL = "https://github.com/saionkhay/menghuan-tuoguan/releases/latest/download/menghuan-tuoguan.exe";
+const R2_URL = "https://pub-d99b8f91f7944537bb783c75243d4f42.r2.dev/menghuan-tuoguan/menghuan-tuoguan.exe";
 
 const el = document.getElementById('toast');
 function toast(msg, ms = 4200) {
@@ -177,6 +179,8 @@ function toast(msg, ms = 4200) {
   toast._t = setTimeout(() => el.classList.remove('on'), ms);
 }
 
+const r2a = document.getElementById('r2dl');
+if (r2a) { r2a.href = R2_URL; }
 document.querySelectorAll('[data-dl]').forEach(a => {
   a.href = DOWNLOAD_URL;
   a.addEventListener('click', e => {
